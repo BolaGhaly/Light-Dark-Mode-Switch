@@ -1,0 +1,172 @@
+:root {
+  --orange: #ffa010;
+  --light-orange: #fef6e6;
+  --light-orange1: #ffedd4;
+  --blue: #1e436c;
+  --light-blue: #ecf3f8;
+  --light-blue1: #eef1f4;
+}
+
+*,
+*:after,
+*:before {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "poppins", sans-serif;
+  background-color: var(--light-orange);
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  transition: background-color 400ms ease-in-out;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.light,
+.dark {
+  font-size: 5rem;
+  font-weight: 500;
+  z-index: 1;
+  filter: blur(2px);
+  transition: -webkit-filter 400ms ease-in-out;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.light {
+  color: var(--orange);
+  transform: translate(-60px, 20px);
+}
+
+.dark {
+  color: var(--blue);
+  transform: translate(48px, -60px);
+}
+
+.active-text {
+  filter: blur(0px);
+}
+
+.button {
+  position: relative;
+  background-color: var(--light-orange1);
+  width: 142px;
+  height: 60px;
+  border-radius: 100px;
+  transform: translateY(-12px);
+  z-index: 2;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  border: 1px outset var(--orange);
+  transition: border-color 400ms ease-in-out, background-color 400ms ease-in-out;
+  overflow: hidden;
+}
+
+.sun,
+.moon {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+}
+
+.sun {
+  top: 10px;
+  left: 22px;
+}
+
+.moon {
+  top: 12px;
+  right: 22px;
+  transform: translateY(-68px);
+}
+
+/* --- Animation states --- */
+.sun.up {
+  animation-name: sunUp;
+  animation-duration: 800ms;
+  animation-timing-function: ease-in-out;
+  animation-delay: 240ms;
+  animation-fill-mode: forwards;
+  transform: translateY(68px);
+}
+.sun.down {
+  animation-name: sunDown;
+  animation-duration: 800ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+.moon.up {
+  animation-name: moonUp;
+  animation-duration: 800ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+.moon.down {
+  animation-name: moonDown;
+  animation-duration: 800ms;
+  animation-timing-function: ease-in-out;
+  animation-delay: 240ms;
+  animation-fill-mode: forwards;
+}
+
+@keyframes sunDown {
+  0% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(68px);
+  }
+}
+
+@keyframes moonDown {
+  0% {
+    transform: translateY(-68px);
+  }
+  75% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes sunUp {
+  0% {
+    transform: translateY(68px);
+  }
+  75% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes moonUp {
+  0% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translateY(-68px);
+  }
+}
